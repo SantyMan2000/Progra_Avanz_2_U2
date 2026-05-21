@@ -5,7 +5,7 @@ estu_genero,
 estu_fecha_nacimiento)
 
 VALUES (nextval('seq_estudiante'),
-'jose',
- 'jimenes',
+'santiago',
+ 'saltos',
   'M',
-  '2000-05-10');
+  '2000-10-29');
