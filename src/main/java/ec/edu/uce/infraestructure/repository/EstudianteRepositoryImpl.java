@@ -1,5 +1,8 @@
 package ec.edu.uce.infraestructure.repository;
  
+import java.time.LocalDate;
+import java.util.List;
+
 import javax.swing.text.html.parser.Entity;
  
 import ec.edu.uce.domain.model.Estudiante;
@@ -7,6 +10,8 @@ import ec.edu.uce.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
+import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
  
 @ApplicationScoped
@@ -39,5 +44,67 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         this.em.remove(this.seleccionarPorId(id));
  
     }
+
+    @Override
+    public List<Estudiante> seleccionarTodos() {
+        TypedQuery<Estudiante> miQuery = this.em.createQuery("SELECT e FROM Estudiante e", Estudiante.class);
+        return miQuery.getResultList();
+   
+    }
  
+    @Override
+    public List<Estudiante> seleccionarPorNombre(String nombre) {
+        TypedQuery<Estudiante> miQuery = this.em.createQuery("SELECT e FROM Estudiante e WHERE e.nombre = :nombre1", Estudiante.class);
+        miQuery.setParameter("nombre1", nombre);
+        return miQuery.getResultList();
+    }
+ 
+    @Override
+    public Estudiante seleccionarPorCedula(String cedula) {
+       TypedQuery<Estudiante> miQuery = this.em.createQuery("SELECT e FROM Estudiante e WHERE e.cedula = :cedula", Estudiante.class);
+       miQuery.setParameter("cedula", cedula);
+       //return miQuery.getSingleResult();
+       //return miQuery.getResultList().get(1);
+      // return miQuery.getResultList().getFirst();
+       return miQuery.getResultList().getLast();
+    }
+
+   
+   //named query
+    @Override
+    public List<Estudiante> seleccionarPorGenero(String genero) {
+        Query myQuery = this.em.createNamedQuery("Estudiante.buscarPorGenero");
+ 
+        myQuery.setParameter("genero", genero);
+        return (List<Estudiante>) myQuery.getResultList();
+    
 }
+
+      @Override
+    public List<Estudiante> seleccionarPorGeneroTyped(String genero) {
+        TypedQuery<Estudiante> myQuery = this.em.createNamedQuery("Estudiante.buscarPorGenero", Estudiante.class);
+         myQuery.setParameter("genero", genero);
+        return  myQuery.getResultList();
+}
+
+    @Override
+    public List<Estudiante> seleccionarPorRangoFecha(LocalDate fechaInicio, LocalDate fechaFin) {
+        TypedQuery<Estudiante> myQuery = this.em.createNamedQuery("Estudiante.buscarPorRangoFecha", Estudiante.class);
+        myQuery.setParameter("inicio", fechaInicio);
+        myQuery.setParameter("fin", fechaFin);
+        return  myQuery.getResultList();
+    }
+
+    @Override
+    public Long seleccionarContar() {
+        TypedQuery<Long> myQuery = this.em.createNamedQuery("Estudiante.contar", Long.class);
+       return  myQuery.getSingleResult();
+    }
+
+
+    
+   
+
+
+}
+ 
