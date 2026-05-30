@@ -41,6 +41,9 @@ public class main {
             estudianteService.consultarPorRangoFecha(LocalDate.of(2010, 1, 1), LocalDate.of(2020, 12, 31));
 
             estudianteService.contarEstudiantes();
+
+            estudianteService.listarTodosNative();
+            
             return 0;
         }
     }

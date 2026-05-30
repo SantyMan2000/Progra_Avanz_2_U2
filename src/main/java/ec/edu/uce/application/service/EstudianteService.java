@@ -93,4 +93,10 @@ public class EstudianteService {
             Long total = this.estudianteRepository.seleccionarContar();
             System.out.println("Total de estudiantes: " + total);
         }
+
+        public void listarTodosNative() {
+            for (Estudiante e : this.estudianteRepository.seleccionarTodosNative()) {
+                System.out.println("Estudiante (Native Query): " + e.getId() + ": " + e.getNombre() + " " + e.getApellido());
+            }
+        }
 }

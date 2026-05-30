@@ -100,9 +100,20 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         TypedQuery<Long> myQuery = this.em.createNamedQuery("Estudiante.contar", Long.class);
        return  myQuery.getSingleResult();
     }
+    //NATIVEQUERY
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Estudiante> seleccionarTodosNative() {
+       Query myQuery = this.em.createNativeQuery("SELECT * FROM estudiante", Estudiante.class);
+       return myQuery.getResultList();
+    }
 
 
     
+
+
+
    
 
 
