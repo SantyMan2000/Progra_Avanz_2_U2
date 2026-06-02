@@ -99,4 +99,49 @@ public class EstudianteService {
                 System.out.println("Estudiante (Native Query): " + e.getId() + ": " + e.getNombre() + " " + e.getApellido());
             }
         }
+
+        //usar los metodos de criteria
+        public void listarTodosCriteria() {
+            for (Estudiante e : this.estudianteRepository.seleccionarTodosCriteria()) {
+                System.out.println("Estudiante (Criteria Query): " + e.getId() + ": " + e.getNombre() + " " + e.getApellido());
+            }
+        }
+
+        //crear metodo de consulta por nombre usando criteria
+        public void consultarPorNombreCriteria(String nombre) {
+            for (Estudiante e : this.estudianteRepository.seleccionarPorNombreCriteria(nombre)) {
+                System.out.println("Estudiante (Criteria Query por Nombre): " + e.getId() + ": " + e.getNombre() + " " + e.getApellido());
+            }
+        }
+
+        //crear metodo de consulta dinamica por nombre y apellido usando criteria
+        public void consultarDinamicoCriteria(String nombre, String apellido) {
+            for (Estudiante e : this.estudianteRepository.seleccionarDinamicoCriteria(nombre, apellido)) {
+                System.out.println("Estudiante (Criteria Query Dinamica): " + e.getId() + ": " + e.getNombre() + " " + e.getApellido());
+            }
+        }
+
+        //crear metodo de consulta nombre null y apellido no null.
+        public void consultarNombreNullApellidoNoNull(String nombre, String apellido) {
+            for (Estudiante e : this.estudianteRepository.seleccionarDinamicoCriteria(nombre, apellido)) {
+                System.out.println("Estudiante (Criteria Query Dinamica): " + e.getId() + ": " + e.getNombre() + " " + e.getApellido());
+            }
+        }
+
+         //crear metodo de consulta nombre no null y apellido null.
+         public void consultarNombreNoNullApellidoNull(String nombre, String apellido) {
+            for (Estudiante e : this.estudianteRepository.seleccionarDinamicoCriteria(nombre, apellido)) {
+                System.out.println("Estudiante (Criteria Query Dinamica): " + e.getId() + ": " + e.getNombre() + " " + e.getApellido());
+            }
+        }
+
+        //crear 
+
+
+
+
+
+
+        
+
 }

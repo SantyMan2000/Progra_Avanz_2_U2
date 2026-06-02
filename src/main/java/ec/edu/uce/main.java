@@ -43,6 +43,17 @@ public class main {
             estudianteService.contarEstudiantes();
 
             estudianteService.listarTodosNative();
+
+            estudianteService.listarTodosCriteria();
+
+             estudianteService.consultarPorNombreCriteria("santiago");
+
+                estudianteService.consultarDinamicoCriteria("santiago", null);
+                estudianteService.consultarDinamicoCriteria(null, "Saltos");
+                estudianteService.consultarDinamicoCriteria("santiago", "Saltos");
+                estudianteService.consultarDinamicoCriteria(null, null);
+
+
             
             return 0;
         }

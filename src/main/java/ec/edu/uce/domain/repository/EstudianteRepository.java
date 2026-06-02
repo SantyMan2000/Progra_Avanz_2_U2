@@ -30,6 +30,13 @@ public interface EstudianteRepository {
     public Long seleccionarContar();
 
     public List<Estudiante> seleccionarTodosNative();
+
+    public List<Estudiante> seleccionarTodosCriteria();
  
+    public List<Estudiante> seleccionarPorNombreCriteria(String nombre);
+
+    //necesito un query que se consulte por nombre y apellido amenos que uno de los dos sean nulo.
+
+    public List<Estudiante> seleccionarDinamicoCriteria(String nombre, String apellido);
 }
  
