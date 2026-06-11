@@ -3,8 +3,9 @@ package ec.edu.uce;
 import java.time.LocalDate;
 import java.util.List;
 
+import ec.edu.uce.application.service.CiudadanoService;
 import ec.edu.uce.application.service.EstudianteService;
-
+import ec.edu.uce.domain.model.Ciudadano;
 import ec.edu.uce.domain.model.Estudiante;
 
 import io.quarkus.runtime.Quarkus;
@@ -23,11 +24,14 @@ public class main {
  
         @Inject
         private EstudianteService estudianteService;
+
+        @Inject
+        private CiudadanoService ciudadanoService;
  
         @Override
         public int run(String... args) {
  
-            System.out.println("--- Iniciando Pruebas de Estudiantes ---");
+           /* */ System.out.println("--- Iniciando Pruebas de Estudiantes ---");
             // Listar Estudiante
             estudianteService.listarTodos();
             // Buscar por nombre
@@ -53,7 +57,9 @@ public class main {
                 estudianteService.consultarDinamicoCriteria("santiago", "Saltos");
                 estudianteService.consultarDinamicoCriteria(null, null);
 
-
+                System.out.println("--- Pruebas de Ciudadanos ---");
+                Ciudadano c1 = new Ciudadano();
+                c1.setId(1);
             
             return 0;
         }
