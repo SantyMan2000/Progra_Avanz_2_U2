@@ -19,16 +19,14 @@ public class CiudadanoRepositoryImpl implements CiudadanoRepository {
  
     }
 
-    @Override
-    public Ciudadano seleccionarPorId(Integer id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'seleccionarPorId'");
-    }
-
-    @Override
-    public void actualizar(Ciudadano ciudadano) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+   @Override
+public Ciudadano seleccionarPorId(Integer id) {
+    return this.em.find(Ciudadano.class, id);
+}
+ 
+@Override
+public void actualizar(Ciudadano ciudadano) {
+    this.em.merge(ciudadano);
+}
     }
  
-}

@@ -14,6 +14,7 @@ public class CiudadanoService {
     private CiudadanoRepository ciudadanoRepository;
     public void guardar(Ciudadano ciudadano) {
         this.ciudadanoRepository.crear(ciudadano);
+        
     }
 
 }

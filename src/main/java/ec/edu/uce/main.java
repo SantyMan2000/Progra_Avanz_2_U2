@@ -1,43 +1,49 @@
 package ec.edu.uce;
- 
+
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import ec.edu.uce.application.service.CiudadanoService;
+import ec.edu.uce.application.service.EmpleadoService;
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.domain.model.Ciudadano;
+import ec.edu.uce.domain.model.Empleado;
 import ec.edu.uce.domain.model.Estudiante;
 
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
- 
+
 @QuarkusMain
 public class main {
- 
+
     public static void main(String... args) {
         Quarkus.run(App.class, args);
     }
- 
+
     public static class App implements QuarkusApplication {
- 
+
         @Inject
         private EstudianteService estudianteService;
 
         @Inject
         private CiudadanoService ciudadanoService;
- 
+
+        @Inject
+        private EmpleadoService empleadoService;
+
         @Override
         public int run(String... args) {
- 
-           /* */ System.out.println("--- Iniciando Pruebas de Estudiantes ---");
+
+            /* */ System.out.println("--- Iniciando Pruebas de Estudiantes ---");
             // Listar Estudiante
             estudianteService.listarTodos();
             // Buscar por nombre
             estudianteService.consultarPorNombre("santiago");
             // Buscar por cedula
-           // estudianteService.consultarPorCedula("1234567890");
+            // estudianteService.consultarPorCedula("1234567890");
 
             estudianteService.consultarPorGenero("M");
             estudianteService.consultarPorGeneroTyped("F");
@@ -50,20 +56,55 @@ public class main {
 
             estudianteService.listarTodosCriteria();
 
-             estudianteService.consultarPorNombreCriteria("santiago");
+            estudianteService.consultarPorNombreCriteria("santiago");
 
-                estudianteService.consultarDinamicoCriteria("santiago", null);
-                estudianteService.consultarDinamicoCriteria(null, "Saltos");
-                estudianteService.consultarDinamicoCriteria("santiago", "Saltos");
-                estudianteService.consultarDinamicoCriteria(null, null);
+            estudianteService.consultarDinamicoCriteria("santiago", null);
+            estudianteService.consultarDinamicoCriteria(null, "Saltos");
+            estudianteService.consultarDinamicoCriteria("santiago", "Saltos");
+            estudianteService.consultarDinamicoCriteria(null, null);
 
-                System.out.println("--- Pruebas de Ciudadanos ---");
-                Ciudadano c1 = new Ciudadano();
-                c1.setId(1);
+            System.out.println("\n--- PRUEBA CIUDADANO ---");
+
+            Ciudadano c1 = new Ciudadano();
+            c1.setNombre("Santiago Saltos");
+            c1.setFechaNacimiento(LocalDateTime.of(2000, 10, 15, 0, 0));
+
+            ciudadanoService.guardar(c1);
+
+            System.out.println("Ciudadano guardado:");
+
+            System.out.println(c1);
+            c1.setNombre("Juan Carlos Bodoque");
             
+           
+            
+
+            ///EMPLEADO///////////////////////
+            System.out.println("\n--- PRUEBA EMPLEADO ---");
+           // System.out.println("\n--- PRUEBA EMPLEADO ---");
+            
+            /*Empleado e = new Empleado();
+            e.setSalario(null);
+            e.setFechaIngreso(LocalDateTime.now());    
+             e.setCiudadano(c1);     
+
+            empleadoService.guardar(e);*/
+           Empleado e = new Empleado();
+e.setSalario(null);
+e.setFechaIngreso(LocalDateTime.now());
+e.setCiudadano(c1);
+
+empleadoService.guardar(e);
+e
+
+            System.out.println("Empleado guardado:");
+            System.out.println(e);
+
+            System.out.println("Ciudadano asociado:");
+            System.out.println(e.getCiudadano());
+            /////////////////
+
             return 0;
         }
     }
 }
-
- 
