@@ -1,28 +1,38 @@
 package ec.edu.uce.domain.model;
 
+import java.util.ArrayList; // <-- Añadida la importación necesaria
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Table(name = "materia")
 @Entity
 public class Materia {
+    
     @Id
     @SequenceGenerator(name = "seq_materia_generador", sequenceName = "seq_materia", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_materia_generador")
     @Column(name = "mate_id")
     private Integer id;
 
-     @Column(name = "mate_nombre")
+    @Column(name = "mate_nombre")
     private String nombre;
 
-    
     @Column(name = "mate_numero_creditos")
     private Integer numeroCreditos;
+
+    // Aquí faltaba el nombre de la variable "alumnos" antes del =
+    @ManyToMany(mappedBy = "materias", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List<Alumno> alumnos = new ArrayList<>(); 
 
     // set y get
     public Integer getId() {
@@ -47,6 +57,14 @@ public class Materia {
 
     public void setNumeroCreditos(Integer numeroCreditos) {
         this.numeroCreditos = numeroCreditos;
+    }
+    
+    public List<Alumno> getAlumnos() {
+        return alumnos;
+    }
+
+    public void setAlumnos(List<Alumno> alumnos) {
+        this.alumnos = alumnos;
     }
 
 }
